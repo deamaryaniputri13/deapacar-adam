@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bucin Confess Pink</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Tombol Musik -->
+<button class="music-btn" onclick="toggleMusic()">🎵 Musik</button>
+<audio id="bgm" src="WhatsApp Audio 2025-12-02 at 22.12.56_f9e43ad3.mp3
+" loop></audio>
+
+<div class="container">
+    <h1 class="title">💗 Love Message 💗</h1>
+    <p class="subtitle">Halow sayangku, i love you. Terima kasih udah selalu sayang aku isi pesan untuk aku dong sayang✨</p>
+
+    <!-- FOTO PROFIL (ganti jadi nama file kamu!) -->
+    <img src="photobooth (2).png" class="profile" alt="Foto Kamu">
+
+    <textarea id="msg" placeholder="Tulis pesan cintamu di sini..." maxlength="300"></textarea>
+
+    <button class="btn" onclick="send()">💌 Kirim Pesan</button>
+</div>
+
+<!-- SCRIPT KIRIM PESAN -->
+<script>
+function send(){
+    const text = document.getElementById("msg").value.trim();
+    if(text === ""){
+        alert("Pesannya jangan kosong dong sayang 🥺💗");
+        return;
+    }
+    window.location.href = "love.html?pesan=" + encodeURIComponent(text);
+}
+</script>
+
+<!-- SCRIPT MUSIK -->
+<script>
+let play = false;
+
+function toggleMusic(){
+    const bgm = document.getElementById("bgm");
+    if(!play){
+        bgm.play();
+        play = true;
+        document.querySelector(".music-btn").innerText = "⏸ Pause";
+    } else {
+        bgm.pause();
+        play = false;
+        document.querySelector(".music-btn").innerText = "🎵 Musik";
+    }
+}
+</script>
+
+</body>
+</html>
